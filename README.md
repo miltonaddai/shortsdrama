@@ -55,3 +55,9 @@ npm run build          # builds both workspaces (tsc + vite / tsc)
 
 Mock API endpoints: `GET /api/health`, `/api/series`, `/api/series/:id`, `/api/continue-watching`, `/api/ops`.
 The frontend renders from its own mock data files, so the backend is optional for viewing the UI.
+
+## License
+
+The code is released under the [MIT License](LICENSE), copyright the Shortsdrama developers.
+The sample films in `media/` are not covered by it: they are Blender Foundation open movies
+licensed under CC BY (see `media/CREDITS.md`).
