@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
-import { Bookmark, CheckCircle2, Download, History, Laptop, Monitor, Play, RefreshCw, Settings, Smartphone, Tablet, Trash2, Tv, UserRound } from "lucide-react"
+import { AccountDialog, UserAvatarLetter } from "@/components/AccountDialog"
+import { deleteAccount, signOut, useAccounts } from "@/lib/account"
+import { Bookmark, CheckCircle2, Download, History, Laptop, LogIn, LogOut, Monitor, Play, RefreshCw, Settings, Smartphone, Tablet, Trash2, Tv, UserRound } from "lucide-react"
 import { continueWatching, devices, getSeries, series } from "@/data/mock"
 import { PageHeader } from "@/components/layout/AppLayout"
 import { PosterArt, PosterCard } from "@/components/Poster"
@@ -113,6 +115,8 @@ export function ContinuePage() {
 }
 
 export function LibraryPage() {
+  const { current } = useAccounts()
+  const joined = current && new Date(current.createdAt).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })
   return (
     <div className="pb-12">
       <div className="relative overflow-hidden border-b">
@@ -120,18 +124,49 @@ export function LibraryPage() {
         <div className="relative flex flex-wrap items-center gap-6 px-6 py-8 lg:px-10">
           <Avatar className="size-20 ring-4 ring-white/10">
             <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700">
-              <UserRound className="size-9" />
+              {current ? <UserAvatarLetter username={current.username} className="text-4xl" /> : <UserRound className="size-9" />}
             </AvatarFallback>
           </Avatar>
           <div className="flex-1">
-            <h1 className="font-display text-5xl tracking-wide">Guest viewer</h1>
-            <p className="text-sm text-muted-foreground">Watching as a guest</p>
+            <h1 className="font-display text-5xl tracking-wide">{current ? current.username : "Guest viewer"}</h1>
+            <p className="text-sm text-muted-foreground">
+              {current ? `Sandbox account · joined ${joined} · saved in this browser only` : "Watching as a guest"}
+            </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge variant="outline">142 episodes watched this month</Badge>
             </div>
           </div>
-          <div className="flex gap-2">
-            <Button variant="outline" size="icon">
+          <div className="flex flex-wrap gap-2">
+            {current ? (
+              <>
+                <Button variant="outline" onClick={signOut}>
+                  <LogOut /> Sign out
+                </Button>
+                <Button
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-red-400"
+                  onClick={() => {
+                    if (confirm(`Delete the sandbox account "${current.username}" from this browser?`)) deleteAccount(current.username)
+                  }}
+                >
+                  <Trash2 /> Delete account
+                </Button>
+              </>
+            ) : (
+              <>
+                <AccountDialog>
+                  <Button>
+                    <UserRound /> Create account
+                  </Button>
+                </AccountDialog>
+                <AccountDialog initialMode="signin">
+                  <Button variant="outline">
+                    <LogIn /> Sign in
+                  </Button>
+                </AccountDialog>
+              </>
+            )}
+            <Button variant="outline" size="icon" aria-label="Settings">
               <Settings />
             </Button>
           </div>

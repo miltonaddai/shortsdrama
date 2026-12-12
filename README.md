@@ -1,47 +1,89 @@
-# Shortsdrama — UI layout mockup
+# Shortsdrama
 
-ReelShort-style vertical short-drama streaming app. This is a **UI mockup only**: all data is
-hard-coded mock data, and there is no database, auth, payments, video streaming or real backend logic.
+A streaming web app for vertical short dramas: series cut into 60–90 second, 9:16 episodes you can binge
+in minutes. It plays real video, has a swipeable For You feed, keeps your place across episodes, and
+lets you create an account. Everything is free to watch: there are no paywalls, coins or subscription tiers.
+
+The app runs fully offline. Videos are served from a local `media/` library, and accounts are an offline
+sandbox stored in the browser, so you can try the whole thing without an internet connection or a database.
+
+## Features
+
+- **Landing page** with a live phone preview, the Originals line-up, an episode browser and film credits.
+- **Real playback** of the four Shortsdrama Originals (39 episodes) in a full-screen 9:16 player: play/pause,
+  seek, mute, fullscreen, an episode drawer, comments and autoplay into the next episode.
+- **For You feed**: a vertical swipe feed, and the default screen when you enter from the landing page.
+- **Catalog**: home rows, a hero carousel, Trending and genre grids, series pages with every episode listed.
+- **Library**: My List, History, Downloads and Liked tabs, plus Continue Watching.
+- **Accounts (offline sandbox)**: sign up with just a username, sign in, sign out and delete the account.
+  See [Accounts](#accounts-offline-sandbox) below.
+- **Creator Studio and Ops Console**: dashboards for uploading series and monitoring delivery.
+
+### What's real and what's still sample data
+
+| Area | Status |
+| --- | --- |
+| Originals video, thumbnails, covers, episode durations | Real, from `media/` |
+| Accounts | Real, stored in `localStorage` on this device only |
+| Wider catalog (series beyond the Originals) | Sample data with gradient poster art and no video |
+| Views, ratings, watch history, Creator Studio and Ops Console figures | Sample data |
+| Likes, saves and comments | Toggle in the UI, not saved yet |
+
+## Accounts (offline sandbox)
+
+Use **Sign up** in the top bar, or **Create account** on the My Library page.
+
+- An account is only a username: 3–20 letters, numbers, dots or underscores. There is no email or password.
+- Accounts and the signed-in session are kept in this browser's `localStorage` (`shortsdrama.accounts`,
+  `shortsdrama.session`). Nothing is sent to a server, and a different browser or device starts empty.
+- Usernames are unique per device, case-insensitively. Several accounts can exist on one device; **Sign in**
+  lists them so you can switch.
+- Signing in shows your username in the header and on your profile. Sign out or delete the account from
+  My Library. Tabs stay in sync with each other.
+
+Because there's no password, this is meant for demos and testing, not for protecting anything.
 
 ## Structure
 
 ```
 shortsdrama/
 ├─ package.json        # npm workspaces: frontend, backend
-├─ frontend/           # Vite + React + TypeScript + Tailwind CSS v4 + shadcn/ui + react-router
-│  ├─ components.json
+├─ frontend/           # Vite + React 19 + TypeScript + Tailwind CSS v4 + shadcn/ui + react-router
 │  └─ src/
-│     ├─ components/ui/   # shadcn/ui components
-│     ├─ components/      # Poster, SeriesRow, PaywallDialog, Charts, layout/AppLayout
-│     ├─ data/mock.ts     # mock series, episodes, packs, uploads, ops metrics
-│     ├─ lib/utils.ts     # cn() helper
+│     ├─ components/      # Logo, Poster, SeriesRow, AccountDialog, Charts, layout/AppLayout, ui/ (shadcn)
+│     ├─ data/media.ts    # the Originals, built from the media library
+│     ├─ data/mock.ts     # sample catalog, comments, uploads, ops figures
+│     ├─ lib/account.ts   # offline sandbox account store
 │     └─ pages/           # one file per route
-└─ backend/            # minimal Express + TypeScript mock JSON API
+├─ backend/            # Express + TypeScript: serves media/ and a small JSON API
+└─ media/              # video library (not in git, see below)
 ```
 
-## Pages
+## Routes
 
 | Route | Page |
 | --- | --- |
-| `/` | Home: hero carousel, Trending (ranked), Continue Watching, New Releases, genre rows |
-| `/browse` | Trending & genres grid |
-| `/for-you` | "For You" vertical swipe feed ranked by watch-through rate |
-| `/series/:id` | Series detail with episode grid (free / locked) and paywall |
-| `/watch/:id/:episode` | Full-screen vertical 9:16 player, episode drawer, comments, like/save/share, autoplay next |
-| `/store` | Coin packs, Weekly/Monthly/Yearly VIP, daily rewards, transaction history |
-| `/continue` | Continue watching synced across devices |
-| `/library` | Profile & library (My List, History, Downloads, Liked) |
-| `/creator` | Creator upload dashboard: dropzone, upload queue, transcoding status, 10k eps/hr pipeline |
-| `/admin` | Ops console: concurrency (10M target, 100M MAU), CDN by region, DRM (Widevine/FairPlay/PlayReady), 5M finale-spike load test |
+| `/` | Landing page |
+| `/for-you` | Vertical swipe feed |
+| `/home` | Home: hero carousel, Originals, Trending, Continue Watching, genre rows |
+| `/browse` | Trending and genre grid |
+| `/series/:id` | Series detail with the full episode list |
+| `/watch/:id/:episode` | Full-screen 9:16 player |
+| `/continue` | Continue watching |
+| `/library` | Profile, account and library |
+| `/creator` | Creator Studio |
+| `/admin` | Ops Console |
 
-The paywall modal (first 10 episodes free, then 30 coins, Weekly VIP $9.99, or watch an ad) opens
-automatically on locked episodes, e.g. `/watch/s1/12`.
+## Media
 
-## Theme
+The `media/` folder holds the Originals: 4 series and 39 episodes made from the Blender Foundation open
+movies, each episode as a 720×1280 MP4, HLS renditions and a thumbnail. It's about 1.5 GB, so it isn't
+tracked in git. Put it at the project root, next to `frontend/` and `backend/`. `media/README.md` describes
+the layout and `media/scripts/make-episodes.sh` rebuilds it from the source films.
 
-Dark cinematic: background `#0A0A0A`, surfaces `#141414`, crimson `#DC2626` (hover `#B91C1C`),
-gold `#F59E0B` for VIP/coins, text `#FAFAFA` / `#A3A3A3`. Fonts: Bebas Neue (display) + Inter.
-Poster art is CSS gradient placeholders (no copyrighted images).
+The backend serves it at `/media` with range requests (so seeking works), and the Vite dev server proxies
+`/media` and `/api` to the backend. Without the folder the app still runs, but the Originals have no video
+or artwork.
 
 ## Run
 
@@ -53,8 +95,15 @@ npm run dev:backend
 npm run build          # builds both workspaces (tsc + vite / tsc)
 ```
 
-Mock API endpoints: `GET /api/health`, `/api/series`, `/api/series/:id`, `/api/continue-watching`, `/api/ops`.
-The frontend renders from its own mock data files, so the backend is optional for viewing the UI.
+If port 4000 is taken, start the backend with `PORT=4010 npm run dev:backend` and the frontend with
+`API_PORT=4010 npm run dev:frontend`.
+
+API endpoints: `GET /api/health`, `/api/series`, `/api/series/:id`, `/api/continue-watching`, `/api/ops`.
+
+## Theme
+
+Dark and cinematic: background `#0A0A0A`, surfaces `#141414`, crimson `#DC2626`, text `#FAFAFA` / `#A3A3A3`.
+Fonts are Bebas Neue (display) and Inter.
 
 ## License
 

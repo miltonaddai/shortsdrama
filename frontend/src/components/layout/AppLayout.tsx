@@ -21,6 +21,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/Logo"
+import { AccountDialog, UserAvatarLetter } from "@/components/AccountDialog"
+import { useAccounts } from "@/lib/account"
 
 const nav = [
   { to: "/home", label: "Home", icon: Home },
@@ -55,6 +57,7 @@ function SideItem({ to, label, icon: Icon }: { to: string; label: string; icon: 
 
 export default function AppLayout() {
   const { pathname } = useLocation()
+  const { current } = useAccounts()
   const immersive = pathname.startsWith("/watch") || pathname.startsWith("/for-you")
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-background">
@@ -86,13 +89,22 @@ export default function AppLayout() {
               <Bell />
               <span className="absolute right-2 top-2 size-2 rounded-full bg-primary" />
             </Button>
-            <NavLink to="/library">
-              <Avatar className="size-9 ring-2 ring-white/10">
-                <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700" aria-label="Your profile">
-                  <UserRound className="size-5" />
-                </AvatarFallback>
-              </Avatar>
-            </NavLink>
+            {current ? (
+              <NavLink to="/library" className="flex items-center gap-2 rounded-full pr-1 text-sm font-medium" title={`Signed in as ${current.username}`}>
+                <span className="hidden max-w-32 truncate sm:inline">{current.username}</span>
+                <Avatar className="size-9 ring-2 ring-white/10">
+                  <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700" aria-label="Your profile">
+                    <UserAvatarLetter username={current.username} className="text-lg" />
+                  </AvatarFallback>
+                </Avatar>
+              </NavLink>
+            ) : (
+              <AccountDialog>
+                <Button size="sm" className="rounded-full">
+                  <UserRound /> Sign up
+                </Button>
+              </AccountDialog>
+            )}
           </div>
         </header>
         <main className={cn("min-h-0 flex-1", immersive ? "overflow-hidden" : "overflow-y-auto")}>
