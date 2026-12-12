@@ -112,7 +112,6 @@ export const originals: Series[] = defs.map((d, i) => ({
   tags: d.tags,
   episodes: d.durations.length,
   views: [48_200_000, 36_900_000, 61_400_000, 22_700_000][i],
-  likes: [3_900_000, 2_800_000, 5_100_000, 1_600_000][i],
   rating: [9.7, 9.4, 9.6, 9.1][i],
   year: d.year,
   status: "Completed",

@@ -46,7 +46,6 @@ export default function SeriesDetailPage() {
                 <Star className="size-4 fill-gold" /> {s.rating}
               </span>
               <span>{compact(s.views)} views</span>
-              <span>{compact(s.likes)} likes</span>
               <span>{s.episodes} episodes</span>
               <span>{s.year}</span>
               <span>{s.watchThrough}% finish episode 1</span>

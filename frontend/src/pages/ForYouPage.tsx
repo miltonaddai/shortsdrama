@@ -7,7 +7,7 @@ import { PosterArt } from "@/components/Poster"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
-import { cn, compact } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 
 export default function ForYouPage() {
   const [idx, setIdx] = useState(0)
@@ -37,11 +37,10 @@ export default function ForYouPage() {
           <p className="mt-3 font-display text-6xl leading-none">{s.watchThrough}%</p>
           <p className="text-sm text-muted-foreground">of viewers finished episode 1</p>
           <Progress value={s.watchThrough} className="mt-3" />
-          <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <div className="mt-4 grid grid-cols-3 gap-3 text-sm">
             <Stat label="Avg. completion" value={`${s.watchThrough - 6}%`} />
             <Stat label="Swipe-away" value={`${100 - s.watchThrough}%`} />
             <Stat label="Replays" value={`${(s.views / 9_000_000).toFixed(1)}M`} />
-            <Stat label="Shares" value={compact(s.likes / 4)} />
           </div>
         </div>
         <div className="rounded-xl border bg-card p-5">
@@ -118,8 +117,8 @@ export default function ForYouPage() {
           <Button variant="secondary" size="icon-lg" className="rounded-full" onClick={() => setIdx((idx - 1 + forYouFeed.length) % forYouFeed.length)}>
             <ChevronUp className="size-6" />
           </Button>
-          <Rail icon={<Heart className="size-6" />} label={compact(s.likes)} />
-          <Rail icon={<MessageCircle className="size-6" />} label="12.4K" />
+          <Rail icon={<Heart className="size-6" />} label="Like" />
+          <Rail icon={<MessageCircle className="size-6" />} label="Comments" />
           <Rail icon={<Bookmark className="size-6" />} label="Save" />
           <Rail icon={<Share2 className="size-6" />} label="Share" />
           <Button variant="secondary" size="icon-lg" className="rounded-full" onClick={() => setIdx((idx + 1) % forYouFeed.length)}>

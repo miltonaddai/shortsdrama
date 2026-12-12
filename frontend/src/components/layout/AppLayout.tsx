@@ -43,7 +43,7 @@ function SideItem({ to, label, icon: Icon }: { to: string; label: string; icon: 
       className={({ isActive }) =>
         cn(
           "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground",
-          isActive && "bg-primary/15 text-foreground shadow-[inset_3px_0_0_#dc2626]"
+          isActive && "bg-primary/15 text-foreground"
         )
       }
     >

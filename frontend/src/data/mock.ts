@@ -10,7 +10,6 @@ export type Series = {
   tags: string[]
   episodes: number
   views: number
-  likes: number
   rating: number
   year: number
   status: "Completed" | "Ongoing"
@@ -74,7 +73,6 @@ const generated: Series[] = titles.map(([title, tagline, genre], i) => ({
   tags: [genre, ["Billionaire", "Strong Female Lead", "Enemies to Lovers", "Second Chance", "Hidden Identity"][i % 5], ["HD", "Dubbed", "Original"][i % 3]],
   episodes: [60, 72, 85, 48, 96, 64, 80][i % 7],
   views: Math.round((120 - i * 4.3 + (i % 3) * 7) * 1_000_000),
-  likes: Math.round((9.4 - i * 0.3) * 1_000_000),
   rating: +(9.8 - (i % 9) * 0.12).toFixed(1),
   year: 2024 + (i % 3),
   status: i % 4 === 0 ? "Ongoing" : "Completed",
@@ -148,11 +146,11 @@ export const devices = [
 ]
 
 export const comments = [
-  { user: "dramalover_88", text: "Episode 9 cliffhanger??? I need the next one NOW", likes: 12400, time: "2h" },
-  { user: "kayla.watches", text: "The reveal at 1:42 gave me chills 🔥", likes: 8200, time: "5h" },
-  { user: "midnight_binge", text: "Finished the whole season in one sitting. No regrets.", likes: 5100, time: "1d" },
-  { user: "theo_k", text: "Best CEO drama of the year, no debate", likes: 2300, time: "1d" },
-  { user: "rosa.m", text: "Second watch and it hits even harder", likes: 980, time: "3d" },
+  { user: "dramalover_88", text: "Episode 9 cliffhanger??? I need the next one NOW", time: "2h" },
+  { user: "kayla.watches", text: "The reveal at 1:42 gave me chills 🔥", time: "5h" },
+  { user: "midnight_binge", text: "Finished the whole season in one sitting. No regrets.", time: "1d" },
+  { user: "theo_k", text: "Best CEO drama of the year, no debate", time: "1d" },
+  { user: "rosa.m", text: "Second watch and it hits even harder", time: "3d" },
 ]
 
 // For You feed — ranked by watch-through rate

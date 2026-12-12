@@ -17,7 +17,7 @@ import {
 import { formatDuration, originals, totalOriginalEpisodes } from "@/data/media"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { cn, compact } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { Logo } from "@/components/Logo"
 
 const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -51,7 +51,7 @@ function Nav() {
             <Link to="/home">Browse</Link>
           </Button>
           <Button size="sm" asChild>
-            <Link to={`/watch/${sintel.id}/1`}>
+            <Link to="/for-you">
               <Play className="fill-current" /> Watch free
             </Link>
           </Button>
@@ -86,8 +86,8 @@ function PhoneMock() {
           </div>
           <div className="absolute bottom-24 right-2.5 flex flex-col items-center gap-3.5 text-[10px] text-white/85">
             {[
-              [Heart, compact(sintel.likes)],
-              [MessageCircle, "48K"],
+              [Heart, "Like"],
+              [MessageCircle, "Comment"],
               [Bookmark, "Save"],
               [ListVideo, `${sintel.episodes} eps`],
             ].map(([Icon, label], i) => {
@@ -155,7 +155,7 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button size="xl" asChild>
-              <Link to={`/watch/${sintel.id}/1`}>
+              <Link to="/for-you">
                 <Play className="fill-current" /> Start watching free
               </Link>
             </Button>
@@ -373,12 +373,12 @@ function FinalCta() {
         </h2>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button size="xl" asChild>
-            <Link to={`/watch/${sintel.id}/1`}>
-              <Play className="fill-current" /> Watch episode 1 free
+            <Link to="/for-you">
+              <Play className="fill-current" /> Start watching free
             </Link>
           </Button>
           <Button size="xl" variant="secondary" className="bg-white/10 hover:bg-white/20" asChild>
-            <Link to="/for-you">Open the For You feed</Link>
+            <Link to="/home">Browse the catalog</Link>
           </Button>
         </div>
       </div>

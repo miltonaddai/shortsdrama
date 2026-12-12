@@ -27,7 +27,7 @@ import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { cn, compact } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import { formatDuration } from "@/data/media"
 
 export default function WatchPage() {
@@ -256,8 +256,8 @@ export default function WatchPage() {
               <ChevronDown className="size-6" />
             </Button>
           </div>
-          <ActionButton icon={<Heart className={cn("size-6", liked && "fill-primary text-primary")} />} label={compact(s.likes + (liked ? 1 : 0))} onClick={() => setLiked((v) => !v)} />
-          <ActionButton icon={<MessageCircle className="size-6" />} label="48.2K" onClick={() => setCommentsOpen(true)} />
+          <ActionButton icon={<Heart className={cn("size-6", liked && "fill-primary text-primary")} />} label={liked ? "Liked" : "Like"} onClick={() => setLiked((v) => !v)} />
+          <ActionButton icon={<MessageCircle className="size-6" />} label="Comments" onClick={() => setCommentsOpen(true)} />
           <ActionButton icon={<Bookmark className={cn("size-6", saved && "fill-gold text-gold")} />} label={saved ? "Saved" : "Save"} onClick={() => setSaved((v) => !v)} />
           <ActionButton icon={<Share2 className="size-6" />} label="Share" />
           <ActionButton icon={<ListVideo className="size-6" />} label="Episodes" onClick={() => setDrawer(true)} />
@@ -283,7 +283,7 @@ export default function WatchPage() {
       <Sheet open={commentsOpen} onOpenChange={setCommentsOpen}>
         <SheetContent className="w-[420px] sm:max-w-[420px]">
           <SheetHeader>
-            <SheetTitle>Comments · 48.2K</SheetTitle>
+            <SheetTitle>Comments</SheetTitle>
             <SheetDescription>
               Episode {epNum} of {s.title}
             </SheetDescription>
@@ -299,10 +299,7 @@ export default function WatchPage() {
                     </p>
                     <p className="text-sm">{c.text}</p>
                   </div>
-                  <span className="flex flex-col items-center text-xs text-muted-foreground">
-                    <Heart className="size-4" />
-                    {compact(c.likes)}
-                  </span>
+                  <Heart className="size-4 shrink-0 text-muted-foreground" />
                 </div>
               ))}
             </div>
