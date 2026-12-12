@@ -13,6 +13,7 @@ import {
   Upload,
   Activity,
   History,
+  UserRound,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -87,7 +88,9 @@ export default function AppLayout() {
             </Button>
             <NavLink to="/library">
               <Avatar className="size-9 ring-2 ring-white/10">
-                <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700">MA</AvatarFallback>
+                <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700" aria-label="Your profile">
+                  <UserRound className="size-5" />
+                </AvatarFallback>
               </Avatar>
             </NavLink>
           </div>

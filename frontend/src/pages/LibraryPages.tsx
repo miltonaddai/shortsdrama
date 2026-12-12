@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Bookmark, CheckCircle2, Download, History, Laptop, Monitor, Play, RefreshCw, Settings, Smartphone, Tablet, Trash2, Tv } from "lucide-react"
+import { Bookmark, CheckCircle2, Download, History, Laptop, Monitor, Play, RefreshCw, Settings, Smartphone, Tablet, Trash2, Tv, UserRound } from "lucide-react"
 import { continueWatching, devices, getSeries, series } from "@/data/mock"
 import { PageHeader } from "@/components/layout/AppLayout"
 import { PosterArt, PosterCard } from "@/components/Poster"
@@ -119,11 +119,13 @@ export function LibraryPage() {
         <div className="absolute inset-0 bg-crimson-glow opacity-80" />
         <div className="relative flex flex-wrap items-center gap-6 px-6 py-8 lg:px-10">
           <Avatar className="size-20 ring-4 ring-white/10">
-            <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700 text-2xl">MA</AvatarFallback>
+            <AvatarFallback className="bg-gradient-to-br from-primary to-amber-700">
+              <UserRound className="size-9" />
+            </AvatarFallback>
           </Avatar>
           <div className="flex-1">
-            <h1 className="font-display text-5xl tracking-wide">Milton A.</h1>
-            <p className="text-sm text-muted-foreground">Member since 2025 · ID 8842-1193</p>
+            <h1 className="font-display text-5xl tracking-wide">Guest viewer</h1>
+            <p className="text-sm text-muted-foreground">Watching as a guest</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Badge variant="outline">142 episodes watched this month</Badge>
             </div>
